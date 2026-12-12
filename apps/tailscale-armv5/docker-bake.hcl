@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=tailscale/tailscale
-  default = "1.106.4"
+  default = "1.106.5"
 }
 
 variable "SOURCE" {
