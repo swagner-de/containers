@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 
 RUN apk add --no-cache \
         samba-server \
