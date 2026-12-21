@@ -285,6 +285,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # This job always runs on an amd64 runner regardless of the image's
+      # published platform(s) (unlike the Build job, which uses a native arm
+      # runner for arm platforms). Single-arch arm images (e.g.
+      # tailscale-armv5 is linux/arm/v5 only) can't run on amd64 without
+      # emulation, so register QEMU handlers before testing.
+      - name: Setup QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+
       - name: Run App Tests
         uses: ./.github/actions/app-tests
         with:
