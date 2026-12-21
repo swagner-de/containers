@@ -23,6 +23,9 @@ func GetTestImage(defaultImage string) string {
 // ContainerConfig holds optional container configuration.
 type ContainerConfig struct {
 	Env map[string]string
+	// Platform pins the image platform (e.g. "linux/arm/v5") to run, for
+	// single-arch images where the host platform isn't in the manifest list.
+	Platform string
 }
 
 func applyContainerConfig(config *ContainerConfig) []testcontainers.ContainerCustomizer {
@@ -32,6 +35,9 @@ func applyContainerConfig(config *ContainerConfig) []testcontainers.ContainerCus
 	}
 	if len(config.Env) > 0 {
 		opts = append(opts, testcontainers.WithEnv(config.Env))
+	}
+	if config.Platform != "" {
+		opts = append(opts, testcontainers.WithImagePlatform(config.Platform))
 	}
 	return opts
 }
