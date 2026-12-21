@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | `1.17.0` |
-| **Revision** | `1.17.0-b0` |
+| **Revision** | `1.17.0-b1` |
 | **Source** | [https://github.com/cloudflare/speedtest](https://github.com/cloudflare/speedtest) |
 | **Platforms** | linux/amd64, linux/arm64 |
 | **Image** | `ghcr.io/swagner-de/containers/speedtest` |
@@ -11,7 +11,7 @@
 ## Usage
 
 ```bash
-docker pull ghcr.io/swagner-de/containers/speedtest:1.17.0-b0
+docker pull ghcr.io/swagner-de/containers/speedtest:1.17.0-b1
 ```
 
 ## Verify attestation
