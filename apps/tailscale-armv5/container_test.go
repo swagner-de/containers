@@ -15,5 +15,9 @@ const tailscaleImageDefault = "ghcr.io/swagner-de/containers/tailscale-armv5:rol
 func TestTailscaleVersion(t *testing.T) {
 	ctx := context.Background()
 	image := testhelpers.GetTestImage(tailscaleImageDefault)
-	testhelpers.TestCommandSucceeds(t, ctx, image, nil, "tailscale", "version")
+	// The image is published linux/arm/v5-only, so the platform must be
+	// pinned explicitly — Docker otherwise defaults to the host platform and
+	// fails with "no matching manifest" against the single-arch manifest list.
+	config := &testhelpers.ContainerConfig{Platform: "linux/arm/v5"}
+	testhelpers.TestCommandSucceeds(t, ctx, image, config, "tailscale", "version")
 }
